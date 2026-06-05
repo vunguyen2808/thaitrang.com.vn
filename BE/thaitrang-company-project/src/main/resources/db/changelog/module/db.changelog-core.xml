@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- FileMetaEntity -->
+    <changeSet id="createTable-tbl_file_meta" author="system">
+        <createTable tableName="tbl_file_meta">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_file_meta"/>
+            </column>
+            <column name="file_name" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="content_type" type="varchar(100)"/>
+            <column name="content_bytes" type="bytea"/>
+            <column name="access_key" type="varchar(100)"/>
+            <column name="file_size" type="bigint"/>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- AccountEntity -->
+    <changeSet id="createTable-tbl_account" author="system">
+        <createTable tableName="tbl_account">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_account"/>
+            </column>
+            <column name="user_login" type="varchar(100)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="user_email" type="varchar(200)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="full_name" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+
+    <!-- EmailConfigEntity -->
+    <changeSet id="createTable-tbl_email_config" author="system">
+        <createTable tableName="tbl_email_config">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_email_config"/>
+            </column>
+            <column name="name" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="varchar(200)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="password" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="protocol" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="host" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="port" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="secure" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- EmailTemplateEntity -->
+    <changeSet id="createTable-tbl_email_template" author="system">
+        <createTable tableName="tbl_email_template">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_email_template"/>
+            </column>
+            <column name="name" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subject" type="varchar(250)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="body" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- BannerFile -->
+    <changeSet id="createTable-tbl_banner_file" author="system">
+        <createTable tableName="tbl_banner_file">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_banner_file"/>
+            </column>
+            <column name="title_vi" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="title_en" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description_vi" type="varchar(200)"/>
+            <column name="description_en" type="varchar(200)"/>
+            <column name="link" type="varchar(200)"/>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_id" type="uuid">
+                <constraints nullable="false" foreignKeyName="fkey_tbl_banner_file_file_id"
+                             referencedTableName="tbl_file_meta" referencedColumnNames="id"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- ProductCollection -->
+    <changeSet id="createTable-tbl_product_collection" author="system">
+        <createTable tableName="tbl_product_collection">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_product_collection"/>
+            </column>
+            <column name="name_vi" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name_en" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_id" type="uuid">
+                <constraints nullable="false" foreignKeyName="fkey_tbl_product_collection_file_id"
+                             referencedTableName="tbl_file_meta" referencedColumnNames="id"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- ProductCategory -->
+    <changeSet id="createTable-tbl_product_category" author="system">
+        <createTable tableName="tbl_product_category">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_product_category"/>
+            </column>
+            <column name="name_vi" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name_en" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- ProductSubCategory -->
+    <changeSet id="createTable-tbl_product_sub_category" author="system">
+        <createTable tableName="tbl_product_sub_category">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_product_sub_category"/>
+            </column>
+            <column name="name_vi" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name_en" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category_id" type="uuid">
+                <constraints nullable="false" deleteCascade="true"
+                             foreignKeyName="fkey_tbl_product_sub_category_category_id"
+                             referencedTableName="tbl_product_category" referencedColumnNames="id"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Product -->
+    <changeSet id="createTable-tbl_product" author="system">
+        <createTable tableName="tbl_product">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_product"/>
+            </column>
+            <column name="name_vi" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name_en" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="introduce_vi" type="varchar(200)"/>
+            <column name="introduce_en" type="varchar(200)"/>
+            <column name="contact_price" type="boolean"/>
+            <column name="original_price" type="bigint"/>
+            <column name="price" type="bigint"/>
+            <column name="discount" type="bigint"/>
+            <column name="trending" type="boolean"/>
+            <column name="new_arrival" type="boolean"/>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sub_category_id" type="uuid"/>
+            <column name="collection_id" type="uuid"/>
+            <column name="description_id" type="uuid"/>
+            <column name="information_id" type="uuid"/>
+            <column name="file_count" type="int"/>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- ProductFile -->
+    <changeSet id="createTable-tbl_product_file" author="system">
+        <createTable tableName="tbl_product_file">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_product_file"/>
+            </column>
+            <column name="file_name" type="varchar(200)" defaultValue="noname.jpg">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="uuid">
+                <constraints nullable="false" deleteCascade="true"
+                             foreignKeyName="fkey_tbl_product_file_product_id"
+                             referencedTableName="tbl_product" referencedColumnNames="id"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- ProductFileDetail -->
+    <changeSet id="createTable-tbl_product_file_detail" author="system">
+        <createTable tableName="tbl_product_file_detail">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_product_file_detail"/>
+            </column>
+            <column name="compress_level" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_id" type="uuid">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_tbl_product_file_detail_file_id"
+                             foreignKeyName="fkey_tbl_product_file_detail_file_id"
+                             referencedTableName="tbl_file_meta" referencedColumnNames="id"/>
+            </column>
+            <column name="product_file_id" type="uuid">
+                <constraints nullable="false" deleteCascade="true"
+                             foreignKeyName="fkey_tbl_product_file_detail_product_file_id"
+                             referencedTableName="tbl_product_file" referencedColumnNames="id"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- ProductDescription -->
+    <changeSet id="createTable-tbl_product_description" author="system">
+        <createTable tableName="tbl_product_description">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_product_description"/>
+            </column>
+            <column name="content_vi" type="text"/>
+            <column name="content_en" type="text"/>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- ProductInformation -->
+    <changeSet id="createTable-tbl_product_information" author="system">
+        <createTable tableName="tbl_product_information">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_product_information"/>
+            </column>
+            <column name="content_vi" type="text"/>
+            <column name="content_en" type="text"/>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Purchase -->
+    <changeSet id="createTable-tbl_purchase" author="system">
+        <createTable tableName="tbl_purchase">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_purchase"/>
+            </column>
+            <column name="customer_name" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="customer_email" type="varchar(200)"/>
+            <column name="customer_phone" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="customer_address" type="varchar(200)"/>
+            <column name="note" type="varchar(200)"/>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- PurchaseTransaction -->
+    <changeSet id="createTable-tbl_purchase_transaction" author="system">
+        <createTable tableName="tbl_purchase_transaction">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_purchase_transaction"/>
+            </column>
+            <column name="product" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="int"/>
+            <column name="purchase_id" type="uuid">
+                <constraints deleteCascade="true"
+                             foreignKeyName="fk_tbl_purchase_transaction_purchase_id"
+                             referencedTableName="tbl_purchase"
+                             referencedColumnNames="id"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- PostCategory -->
+    <changeSet id="createTable-tbl_post_category" author="system">
+        <createTable tableName="tbl_post_category">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_post_category"/>
+            </column>
+            <column name="name_vi" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name_en" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Post -->
+    <changeSet id="createTable-tbl_post" author="system">
+        <createTable tableName="tbl_post">
+            <column name="id" type="uuid">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tbl_post"/>
+            </column>
+            <column name="title_vi" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="title_en" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description_vi" type="varchar(200)"/>
+            <column name="description_en" type="varchar(200)"/>
+            <column name="content_vi" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="content_en" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="popular" type="boolean"/>
+            <column name="file_id" type="uuid">
+                <constraints nullable="false" foreignKeyName="fkey_tbl_post_file_id"
+                             referencedTableName="tbl_file_meta" referencedColumnNames="id"/>
+            </column>
+            <column name="post_category_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="create_time" type="timestamptz"/>
+            <column name="update_time" type="timestamptz"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

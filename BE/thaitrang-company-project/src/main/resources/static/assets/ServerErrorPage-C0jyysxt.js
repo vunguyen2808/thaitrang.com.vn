@@ -1,0 +1,1 @@
+import{i as e,j as r,b$ as o}from"./index-JyCUv8ck.js";import{E as t}from"./Error-D7GoaK-a.js";import"./addEventListener-Co112WBN.js";import"./index-Bdr7D0f2.js";const a="/assets/server-error-_O9ZlV1c.svg",E=()=>{const{t:s}=e();return r.jsxs(r.Fragment,{children:[r.jsx(o,{children:s("common.serverError")}),r.jsx(t,{img:a,msg:s("serverError.main")})]})};export{E as default};

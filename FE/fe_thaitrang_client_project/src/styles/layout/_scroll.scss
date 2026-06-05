@@ -1,0 +1,20 @@
+::-webkit-scrollbar {
+  width: 0px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(#ffffff00, 0.7); // transparent //rgb(177, 248, 194);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bbb9b936;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(#bbb9b9, 0.4);
+}
+
+::-webkit-scrollbar-thumb:window-inactive {
+  background: #fff;
+}

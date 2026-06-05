@@ -1,0 +1,11 @@
+server:
+  port: 8003
+
+app:
+  deploy-url: https://thaitrang.com.vn
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/thaitrang_company_project
+    username: postgres
+    password: postgres

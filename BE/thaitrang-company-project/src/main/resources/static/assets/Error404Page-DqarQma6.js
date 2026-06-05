@@ -1,0 +1,1 @@
+import{i as s,j as r,b$ as t}from"./index-JyCUv8ck.js";import{E as e}from"./Error-D7GoaK-a.js";import"./addEventListener-Co112WBN.js";import"./index-Bdr7D0f2.js";const n="/assets/error404-CObzOVxZ.svg",x=()=>{const{t:o}=s();return r.jsxs(r.Fragment,{children:[r.jsx(t,{children:o("common.clientError")}),r.jsx(e,{img:n,msg:o("error404.notFound")})]})};export{x as default};

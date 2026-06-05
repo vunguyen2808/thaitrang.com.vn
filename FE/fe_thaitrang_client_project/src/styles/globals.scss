@@ -1,0 +1,36 @@
+@tailwind base;
+@import "./config";
+@tailwind components;
+@import "./components/index";
+@import "./layout/index";
+@import "./pages/index";
+@import "utils";
+@import "./contact";
+@import "./pages/snow";
+@import "custom";
+@import "font";
+// @import "slick-carousel/slick/slick.css";
+// @import "slick-carousel/slick/slick-theme.css";
+@import "react-toastify/dist/ReactToastify.min.css";
+
+@tailwind utilities;
+
+:root {
+  --font-saira: Saira, Roboto;
+  --font-thasadith: Thasadith, Saira, Roboto;
+}
+
+html {
+  scroll-behavior: smooth !important;
+  font-family: var(--font-thasadith), sans-serif !important;
+  margin: 0 auto;
+}
+
+img {
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.Toastify__toast-body {
+  z-index: 999999999 !important;
+}

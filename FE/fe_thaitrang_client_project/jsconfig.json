@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "target": "es5",
+    "paths": {
+      "lib/*": [
+        "./src/lib/*"
+      ],
+      "res/*": [
+        "./src/res/*"
+      ],
+      "core/*": [
+        "./src/core/*"
+      ],
+      "routers/*": [
+        "./src/routers/*"
+      ],
+      "screens/*": [
+        "./src/screens/*"
+      ],
+      "config/*": [
+        "./src/config/*"
+      ],
+      "utils/*": [
+        "./src/utils/*"
+      ],
+      "modules/*": [
+        "./src/modules/*"
+      ]
+    },
+    "jsx": "react"
+  },
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist",
+    ".next"
+  ]
+}

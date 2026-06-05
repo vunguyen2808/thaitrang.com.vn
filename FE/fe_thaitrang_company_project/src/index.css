@@ -1,0 +1,77 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import 'tailwindcss/screens';
+
+@keyframes wave {
+    0% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #01509a;
+    }
+
+    50% {
+        transform: scale(1);
+        box-shadow: 0 0 0 15px rgba(110, 110, 157, 0);
+    }
+
+    100% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 rgba(110, 110, 157, 0.3);
+    }
+}
+
+/* Trong tệp CSS của bạn */
+#file-input {
+    display: none;
+    /* Ẩn input thật để không hiển thị input mặc định */
+}
+
+.custom-file-input::before {
+    content: '\002B';
+    /* Thay bằng mã Unicode của biểu tượng bạn muốn sử dụng */
+    font-size: 1.5rem;
+}
+
+.custom-file-input {
+    display: inline-block;
+    cursor: pointer;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid #ccc;
+    border-radius: 100%;
+    background-color: #9b7b7b;
+    color: #333;
+    opacity: 0;
+}
+
+/* Thêm hiệu ứng khi hover */
+.custom-file-input:hover {
+    background-color: #e0e0e0;
+    opacity: 1;
+}
+
+aside {
+    background: white !important;
+}
+
+.radio {
+    background: #01509a !important;
+}
+
+.ant-btn-primary {
+    background-color: #01509a !important;
+    color: white !important;
+}
+
+.ant-btn-primary.ant-btn-background-ghost {
+    background-color: transparent !important;
+    color: #1677FF !important;
+}
+
+.ant-switch.ant-switch-checked {
+    background: #01509a !important;
+}
+
+.ant-pagination-item-active {
+    border: 1px solid #01509a !important;
+    color: #01509a !important;
+}

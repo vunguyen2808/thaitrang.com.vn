@@ -1,0 +1,9 @@
+[
+  ["Amount", "Type", "Time"],
+  [0, "INTEGRITY",  0],
+  [0, "LEGITIMACY",  0],
+  [0, "DATA_EXTRACTION",  0],
+  [0, "FACE_COMPARE",  0],
+  [0, "FACE_LIVENESS",  0],
+  [0, "USER",  0]
+]

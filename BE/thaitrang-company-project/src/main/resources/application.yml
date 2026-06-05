@@ -1,0 +1,55 @@
+app:
+  name: @project.name@
+  version: @build-version@
+  storage: ./storage/${app.name}
+  status-code: ok
+  jwt-token:
+    secret-key: secret-key-of-TEAM-${app.name}-Version-${app.version}
+    token-validity: 1d
+    token-validity-remember: 15d
+
+server:
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: ${app.name}
+  profiles:
+    active: host
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    show-sql: false
+  liquibase:
+    enabled: true
+    change-log: db/changelog/db.changelog-master.xml
+    drop-first: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 260MB
+
+springdoc:
+  show-actuator: true
+  swagger-ui:
+    path: /swagger
+    display-request-duration: true
+    display-operation-id: true
+    doc-expansion: false
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+logging:
+  file:
+    path: ${app.storage}/logs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, logfile
+  endpoint:
+    logfile:
+      enabled: true
+      external-file: ${app.storage}/logs/spring.log
